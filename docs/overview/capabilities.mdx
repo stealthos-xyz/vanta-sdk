@@ -1,0 +1,22 @@
+---
+title: "Transaction capabilities"
+description: "Understand the different private and public transaction boundaries."
+---
+
+| Capability | What it does |
+| --- | --- |
+| Deposit | Convert public wallet assets into a supported private balance. |
+| Private send | Transfer value between private receiving identities in the supported pool. |
+| Public withdrawal | Redeem private value to a public wallet. |
+| Enhanced withdrawal | Authorize a supported withdrawal with multiple public payout installments. |
+| Public batch | Pay multiple public recipients from a reviewed batch. |
+| Swap | Execute a configured route and reconcile its output. |
+| Bridge | Execute a configured cross-chain route and verify destination delivery. |
+| Public payment | Let a public-wallet payer pay a private receiving identity through a payment link. |
+
+Support varies with the signed deployment, asset configuration and venue. These are different operations, not identical privacy guarantees. A public payout is still observable on its destination chain, and a swap or bridge can expose venue-level activity.
+
+<Columns cols={2}>
+<Card title="Visibility by operation" icon="eye" href="/whitepaper/privacy">See which information is public and what remains local.</Card>
+<Card title="Integration examples" icon="code" href="/sdk/transactions">Implement quote, approval, preparation and reconciliation.</Card>
+</Columns>

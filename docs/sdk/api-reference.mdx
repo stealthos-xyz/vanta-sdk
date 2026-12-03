@@ -1,0 +1,27 @@
+---
+title: "SDK API reference"
+description: "Public package entry points and authoritative TypeScript declarations."
+sidebarTitle: "API reference"
+---
+
+The type declarations are authoritative. Import from supported package exports, never private file paths.
+
+| Entry | Purpose |
+| --- | --- |
+| @stealthos/vanta-sdk | [Wallet and payment client, address/handle/memo helpers and types](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/packages/vanta-sdk/api/wallet.d.mts) |
+| /worker | Browser wallet worker bundle |
+| /proof-worker | Standalone proof worker |
+| /network | [Signed metadata, fee and confirmation helpers](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/packages/vanta-sdk/api/network.d.mts) |
+| /setup | [Partner enrollment and registry helpers](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/packages/vanta-sdk/api/setup.d.mts) |
+| /recovery | [Local storage and generation recovery helpers](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/packages/vanta-sdk/api/recovery.d.mts) |
+
+[Partner wrapper signatures](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/packages/vanta-sdk/browser/partner-app.d.mts) and [wallet client signatures](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/packages/vanta-sdk/browser/app-wallet.d.mts) define input and return types. Key quote/status types: [deposit](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/packages/vanta-sdk/fresh/family-deposit-host.d.mts), [private send](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/packages/vanta-sdk/fresh/family-normal-host.d.mts), [withdrawal/batch](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/packages/vanta-sdk/fresh/family-enhanced-host.d.mts), [enhanced status](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/packages/vanta-sdk/fresh/enhanced-host.d.mts), [routes](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/packages/vanta-sdk/fresh/family-routed-host.d.mts), [fee quote](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/packages/vanta-sdk/fresh/family-operation-review.d.mts). Some lower-level methods are exposed for compatibility; use the reviewed methods in [TRANSACTIONS.md](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/docs/TRANSACTIONS.md). Do not depend on undocumented object internals, raw worker commands or a generic authorization bypass.
+
+Wallet methods: createPrivateWallet, restoreWallet, getPasswordSettings, selectAsset, getCachedBalance, recoverNotes, receivingAddress, publicReceivingIdentity, handleAvailable, claimHandle, checkHandle, currentHandle, findHandle, resolveHandle, lockWallet and dispose. Private-wallet passwords are mandatory. Legacy remembered-unlock methods cannot enable passwordless access. The wrapper additionally provides previewNetworkGas for a session-authenticated estimate, not a spend authorization.
+
+All funded methods and readback methods are documented in [TRANSACTIONS.md](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/docs/TRANSACTIONS.md). The partner wrapper's typed overloads distinguish regular withdrawal authorization/monitor (normal review with preparedId/phase) from enhanced authorization (transactionId/status) and monitoring (enhanced claim status). For historical-generation recovery, use [WALLET_RECOVERY.md](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/docs/WALLET_RECOVERY.md).
+
+
+## Developer API
+
+See [developer experience](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/docs/DEVELOPER_EXPERIENCE.md) for the new public types, VANTA_ROUTE, normalized error/status helpers, lifecycle events and uniform reconcileTransaction entry point. These additions are available in the signed 0.4.68 archive.

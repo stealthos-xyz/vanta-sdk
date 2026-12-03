@@ -1,0 +1,35 @@
+---
+title: "Signed releases and verification"
+description: "Install immutable signed packages and distinguish source candidates from activation."
+---
+
+## Documented integration release
+
+| Field | Value |
+| --- | --- |
+| Signed SDK | 0.4.68 |
+| Network | DogeOS Chikyu testnet |
+| Network ID | eip155:6281971 |
+| Package bytes | 1,671,595 |
+| SHA-256 | `e515ecc4ac35bb07cc5eee7dd8198493a63412dba85a1b73e267df4241e47d33` |
+
+[Signed publication](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/releases/0.4.68/publication.json) · [Current release endpoint](https://stealthos.xyz/ceremony/dogeos/kzg-live-001/api/release/current) · [Immutable archive](https://stealthos.xyz/ceremony/dogeos/kzg-live-001/api/release/artifacts/objects/e515ecc4ac35bb07cc5eee7dd8198493a63412dba85a1b73e267df4241e47d33.tgz)
+
+Use the matching configuration and worker assets. The archive and signature, not a package version in a development branch, determine release authority.
+
+## Reproduce the signed archive
+
+Clone the [SDK repository](https://github.com/stealthos-xyz/vanta-sdk) and use its pinned Node 24.14.1 and npm 11.11.0 environment.
+
+```bash
+npm ci
+npm run verify:release -- 0.4.68
+```
+
+The verifier checks the publication signature and package digest and rebuilds the pinned wrapper source to compare exact archive bytes. The ordinary build command makes a development candidate, not a signed release.
+
+## Software updates versus protocol activation
+
+The repository's 0.4.69 version is a software-only candidate in the inspected source revision. Do not advertise it as activated until a matching signed publication and validated partner configuration exist. New contract or proving-key generations require separate deployment qualification. Documentation changes are maintained outside the published SDK package.
+
+[Release process](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/docs/RELEASE_PROCESS.md) · [SDK upgrades](/sdk/upgrades)

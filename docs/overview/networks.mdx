@@ -1,0 +1,17 @@
+---
+title: "Networks and deployment identity"
+description: "Use a signed network generation instead of inferring compatibility from chain names."
+---
+
+StealthOS is designed to support multiple network families. An integration is enabled only for the network, deployment generation, assets and routes present in its signed publication and registered configuration.
+
+| Integration scope | Status in this documentation |
+| --- | --- |
+| DogeOS Chikyu | Documented signed partner SDK 0.4.68; testnet, EIP-155 chain ID 6281971 |
+| Other networks, including Base and Solana | Require matching approved releases and network-specific acceptance; not covered by this SDK quickstart |
+
+The network identifier for the documented release is `eip155:6281971`. The signed publication includes the chain genesis hash, setup ID, generation ID, deployment lock, proof resource digest and software artifact pins. Use the [signed publication](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/releases/0.4.68/publication.json) as the authoritative record, not a contract address copied from an older deployment.
+
+<Warning>Do not send real funds to a testnet or treat a planned network as an activated deployment. Use only supported assets returned by the authenticated configuration.</Warning>
+
+[Network API types](https://github.com/stealthos-xyz/vanta-sdk/blob/bce5edc8d8eff951d65b940f013f7fcb5ae0c797/packages/vanta-sdk/api/network.d.mts) · [Release verification](/security/releases)

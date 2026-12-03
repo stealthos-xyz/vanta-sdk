@@ -1,0 +1,19 @@
+---
+title: "Audit reports and evidence"
+description: "Read scoped security reviews and distinguish candidate remediation from deployed code."
+---
+
+<Columns cols={2}>
+<Card title="FYEO review" icon="file-text" href="https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/docs/audit/FYEO_StealthOS_Audit_with_Remediation_Results.pdf">External security code review and StealthOS-prepared remediation addendum.</Card>
+<Card title="Internal DOGE audit" icon="file-check" href="https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/docs/audit/Vanta_DOGE_Audit_Report_2026-11-24.pdf">First-party engineering assessment, 24 November 2026.</Card>
+</Columns>
+
+## Evidence and scope
+
+The supplied FYEO follow-up results show that the 14 original findings were no longer reported in the rescan. This does not establish the absence of other vulnerabilities or that updated immutable contracts are already deployed. The original six report pages are retained; the seventh is a StealthOS-prepared remediation record.
+
+The agreed internal DOGE fund-safety register was closed with zero assigned items outstanding. Its evidence includes 11 relation qualifications and 536 expected local EVM outcomes (22 honest accepts and 514 expected rejections). These are scoped engineering checks, not independent certification. The evidence categories overlap and should not be summed into a test count.
+
+<Warning>Candidate contract remediation, disposable-key tests, local EVM tests and software release activation are distinct. None of the reports constitutes unconditional real-fund safety or mainnet approval.</Warning>
+
+Read the [complete findings summary](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/docs/audit/README.md) and [contract repository deployment scope](https://github.com/stealthos-xyz/contracts) before relying on an individual result. The source summary contains historical release references; use the signed publication for the exact version documented here.

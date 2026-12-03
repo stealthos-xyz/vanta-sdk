@@ -1,0 +1,38 @@
+---
+title: "Partner acceptance checklist"
+description: "Verify an integration before exposing it to customers."
+---
+
+Use testnet funds and the exact registered origin. A successful build alone does not qualify an integration.
+
+## Configuration and deployment
+
+- [ ] Match the signed SDK, generation, supported asset configuration and registered origin.
+- [ ] Host the wallet and proof workers together with correct JavaScript MIME types and CSP.
+- [ ] Verify the exact package digest, lockfile and release identity.
+- [ ] Configure supported RPC origins without public credentials.
+
+## Wallet lifecycle
+
+- [ ] Create, password-protect, lock and restore the private wallet.
+- [ ] Recover notes across reload and on the intended browser/device.
+- [ ] Display verified and pending balances separately, with exact atomic units.
+- [ ] Clear stale reviews when the connected account or network changes.
+
+## Transaction lifecycle
+
+- [ ] Verify quote, review, approval, preparation, submission and reconciliation for each enabled operation.
+- [ ] Test wallet rejection, insufficient gas, quote expiry, a reload and ambiguous submission.
+- [ ] Reconcile the original journal ID rather than duplicate an uncertain transaction.
+- [ ] Test enabled routes and distinguish source inclusion from output or destination finality.
+
+## Release and support
+
+- [ ] Review documented audit scope, residual assumptions and historical-generation recovery.
+- [ ] Qualify upgrades using matching worker and configuration resources.
+- [ ] Sanitize diagnostics and verify that secrets never leave the trusted wallet boundary.
+- [ ] Complete partner acceptance on the actual target devices and supported network.
+
+<Warning>Testnet acceptance does not establish mainnet custody approval. Review the actual deployment and any required partner approvals separately.</Warning>
+
+[Partner implementation guide](/partners/implementation) · [Audit reports](/security/audits)
