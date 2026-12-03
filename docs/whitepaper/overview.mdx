@@ -1,0 +1,41 @@
+---
+title: "StealthOS whitepaper"
+description: "A technical introduction to private balances and VANTA's verification architecture."
+---
+
+**Technical edition · December 2026**
+
+## Abstract
+
+Public blockchains make execution verifiable, but ordinary account-based transactions also disclose balances, counterparties and amounts. StealthOS introduces a private accounting layer that can be integrated into existing wallets. Value is held in on-chain custody contracts and represented within the protocol by private notes. A wallet locally constructs a proof that an authorized state transition satisfies the deployed rules; public contracts verify that proof and update the corresponding custody state. This separates the public verification of correctness from disclosure of private note contents.
+
+VANTA is designed around local browser proving, authenticated state commitments, replay-resistant spending and deployment-bound cryptographic resources. It integrates with public wallet providers and supported swap or bridge routes. Its privacy boundary is the private ledger, not every action on a public blockchain. Deposits, public withdrawals, route execution and timing can reveal information.
+
+## Design objectives
+
+<Columns cols={2}>
+  <Card title="Local control" icon="key-round">Recovery phrases, passwords, private keys and witnesses belong inside the trusted customer wallet.</Card>
+  <Card title="Verifiable settlement" icon="shield-check">On-chain verifiers and custody rules decide whether a proof-bound transition is accepted.</Card>
+  <Card title="Composable integration" icon="blocks">A registered application uses a signed SDK and deployment-specific configuration instead of implementing cryptography itself.</Card>
+  <Card title="Release integrity" icon="fingerprint">The network, setup, generation, contracts, verifier resources and SDK artifact are explicitly bound to the approved publication.</Card>
+</Columns>
+
+## Scope and non-goals
+
+The whitepaper describes the architectural model and documented partner release. It is not a formal proof of cryptographic soundness, a specification of every circuit constraint, a certification of anonymity, or approval for mainnet custody. It does not claim that public ingress/egress or network metadata are hidden. Exact statements and deployment authority come from source, measured artifacts and signed manifests.
+
+## Reading order
+
+<Steps>
+<Step title="Architecture">Follow the wallet, service and settlement boundaries in [System architecture](/whitepaper/architecture).</Step>
+<Step title="Proof construction">Read [Cryptographic design](/whitepaper/cryptography) for the proof composition and release constraints.</Step>
+<Step title="Privacy and economic flows">Read [Privacy model](/whitepaper/privacy) and [Settlement and fees](/whitepaper/settlement).</Step>
+<Step title="Setup and assurance">Review [Trusted setup](/whitepaper/ceremony), [Security model](/security/model) and [Audits](/security/audits).</Step>
+</Steps>
+
+## Source material
+
+- [Public SDK and partner guides](https://github.com/stealthos-xyz/vanta-sdk/tree/66f84066b3dc7762ae973c2f90fea8a47c3f1f73)
+- [Signed 0.4.68 publication](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/releases/0.4.68/publication.json)
+- [Public Solidity contracts and deployment scope](https://github.com/stealthos-xyz/contracts)
+- [Audit evidence and scope](/security/audits)

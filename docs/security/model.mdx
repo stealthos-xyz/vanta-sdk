@@ -1,0 +1,33 @@
+---
+title: "Security model"
+description: "Trust assumptions and operational limits for a private wallet integration."
+---
+
+## What the protocol is designed to enforce
+
+- Validity of proof-bound spending statements under the pinned verification resources.
+- Replay resistance through nullifier and state checks.
+- Release identity and domain separation between approved network generations.
+- Local control over private-wallet credentials and witness material.
+- Operation-specific reconciliation and custody-state verification.
+
+These objectives are conditional on correct deployed code, sound proof systems, trusted setup assumptions, secure wallet implementation, canonical chain history and correct integration behavior.
+
+## Threat boundaries
+
+| Boundary | Risk and required control |
+| --- | --- |
+| Customer device | Compromised browser or extension can expose secrets. Keep sensitive state local and use trusted UI. |
+| Public chain | Ingress/egress, fees, calldata and timing can be observed or correlated. |
+| Proof and setup | Incorrect circuits, verifier keys or setup assumptions can invalidate the security model. |
+| RPC/history | Incomplete or stale data can misrepresent state. Fallback is not independent verification. |
+| Relayer and services | Availability and operational metadata remain relevant. Never share witness or wallet secrets. |
+| External routes | Third-party venues and bridge delivery introduce additional failure and visibility boundaries. |
+
+Historical-generation recovery and no-append exit designs provide important continuity mechanisms, but exact availability depends on the pinned generation, supported asset, preserved artifacts and chain state. An audit of candidate code does not activate that code on-chain.
+
+## Responsible integration
+
+Keep credentials, private notes, memo plaintext, private IDs and proofs out of telemetry. Use sanitized error codes, SDK version and public transaction hashes when appropriate. Do not disable verification or bypass user consent.
+
+[Privacy model](/whitepaper/privacy) · [Security policy](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/SECURITY.md) · [Audit scope](/security/audits)

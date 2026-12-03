@@ -1,0 +1,24 @@
+---
+title: "Trusted setup and network activation"
+description: "Understand ceremony scope, immutable release identity and qualification."
+---
+
+VANTA uses pairing-based proof systems and polynomial commitment resources that require a reviewed setup. Multiparty contributions, transcript verification and independent randomness are part of the setup lifecycle. Security depends on the assumptions of the specific proof systems and correct ceremony execution; contributions do not establish soundness by themselves.
+
+## Three distinct boundaries
+
+<Steps>
+<Step title="Family setup">Qualify exact circuit sources, constraint systems, proving and verification artifacts, then bind the ceremony transcript and resulting keys to a setup identity.</Step>
+<Step title="Network generation">Authorize an explicit network identity, including chain ID and genesis hash, and bind it to the approved setup. A family-approved reuse policy does not authorize cross-family or arbitrary chain reuse.</Step>
+<Step title="Deployment and release">Bind the immutable verifier, pool, registry and bootstrap graph, software package and proof resources to a signed deployment. Validate the exact configuration and artifacts before enabling transactions.</Step>
+</Steps>
+
+A software-only SDK update can preserve the existing deployed contract graph. A contract or proving-key change requires its own matching qualification and activation. Development artifacts, source-only rehearsals and disposable-key tests do not constitute a final production ceremony.
+
+## Partner participation
+
+Wallet and application partners using an existing activated testnet generation do not run a new ceremony or deploy their own custody pool. Network partners coordinating a new generation must agree the release identity, setup scope, source qualification, contributor verification and deployment acceptance with StealthOS.
+
+For cryptographic or network integration coordination, use the [partner portal](https://partners.stealthos.xyz) or contact [StealthOS](mailto:info@stealthos.xyz).
+
+[Signed release identity](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/releases/0.4.68/publication.json) · [Public contract scope](https://github.com/stealthos-xyz/contracts) · [Audit scope](/security/audits)

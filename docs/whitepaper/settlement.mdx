@@ -1,0 +1,33 @@
+---
+title: "Settlement and economics"
+description: "How value, fees, route constraints and finality are represented."
+---
+
+A transaction is an authorized change to the protocol state. In the private ledger, spending consumes eligible notes and creates permitted outputs. In public withdrawals, the settlement additionally transfers value to a public address. The on-chain verifier and custody rules enforce the relevant constraints; the wallet must independently display the reviewed action before submission.
+
+A simplified conservation relationship is:
+
+```text
+authorized input value = permitted output value + applicable fees
+```
+
+This is conceptual only. Deposit accounting, reserve treatment, batch outputs and swap/bridge delivery have operation-specific rules and must use the SDK's exact reviewed fields rather than this shorthand.
+
+## Fees
+
+StealthOS supports protocol and registered partner fees, together with applicable gas reserves and route costs. A fee review binds the action to the current policy, recipient, asset, amount, expiry and other operation-specific fields. Partners must use the returned policy, not hard-code a global rate. Deposit protocol fees are zero in the documented deposit quote type; applicable partner charges and connected-wallet network fees must be shown separately. Fee settings may differ by approved partner and asset.
+
+## Completion and custody
+
+| Operation | Completion evidence |
+| --- | --- |
+| Deposit | Canonical deposit reconciliation; an allowance alone is not funding. |
+| Private send | Canonical acceptance of the original spend and output state. |
+| Withdrawal | Confirmed payout/withdrawal state. |
+| Enhanced withdrawal | Authorization plus completion evidence for each scheduled public claim. |
+| Swap | Route settlement and any required private-output reconciliation. |
+| Bridge | Verified destination delivery, not merely source-chain inclusion. |
+
+The SDK preserves operation identifiers and journals for recovery. An ambiguous response is not evidence that a transaction failed, and a duplicate submission may create unintended effects.
+
+[Fee review fields](/sdk/fees) · [Error and recovery handling](/sdk/errors)

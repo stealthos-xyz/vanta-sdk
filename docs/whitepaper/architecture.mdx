@@ -1,0 +1,29 @@
+---
+title: "System architecture"
+description: "Understand the local wallet, public infrastructure and contract boundaries."
+---
+
+![VANTA protocol trust boundaries](/assets/protocol-flow.svg)
+
+## Client and custody separation
+
+The ESM partner wrapper receives an authenticated public configuration and the customer's selected EIP-1193 provider. The local module worker manages private wallet state and its encrypted journal; a proof worker uses pinned WebAssembly and public proving resources. The connected public wallet supplies account identity and signing requests where required.
+
+The custody layer maintains the public state required to admit and settle approved transitions. The application never substitutes its own proof equations, fee rules, or unapproved deployment addresses. A relayer can submit supported authorized operations. It is not the private-wallet custodian and does not require the user's recovery phrase or witness.
+
+## State and note lifecycle
+
+A private note represents value and its ownership conditions. The wallet recovers note openings from authenticated encrypted deliveries and checks their relationship to public custody history. Commitments bind note data; a spend exposes a nullifier that the contract checks against previously consumed values. An accepted action changes the public state without publishing the private note opening.
+
+<Steps>
+<Step title="Recover state">Read the supported deployment's canonical history, decrypt eligible notes locally and reconcile previously submitted work.</Step>
+<Step title="Review and prepare">Bind the user's exact action to the current fee and route policy. Select notes and construct the required proof locally.</Step>
+<Step title="Settle">Submit the authorized action through the applicable wallet or relayer path. The deployed contracts validate proofs and state-transition conditions.</Step>
+<Step title="Reconcile">Confirm canonical receipts and operation-specific outputs. A returned transaction hash is not sufficient for destination delivery or private output completion.</Step>
+</Steps>
+
+## Resource and release validation
+
+The signed release binds the network generation and proof resources. Cached public resources may speed up subsequent operations, but cache hits do not remove verification requirements. RPC fallback provides availability, not independent corroboration. Recovery must distinguish verified spendable notes from pending, reserved or projected balances.
+
+Sources: [integration architecture](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/docs/ARCHITECTURE.md), [public wallet types](https://github.com/stealthos-xyz/vanta-sdk/blob/bce5edc8d8eff951d65b940f013f7fcb5ae0c797/packages/vanta-sdk/browser/app-wallet.d.mts), [signed publication](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/releases/0.4.68/publication.json).

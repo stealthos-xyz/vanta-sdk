@@ -1,0 +1,30 @@
+---
+title: "Privacy infrastructure for wallets"
+description: "Explore the StealthOS protocol and integrate VANTA into your application."
+mode: "wide"
+sidebarTitle: "Introduction"
+---
+
+StealthOS gives existing wallets access to private balances and privacy-preserving transactions on supported networks. VANTA is the underlying proof and settlement architecture; the SDK brings it into your product without a separate proving backend or custody service.
+
+<Columns cols={2}>
+  <Card title="Read the whitepaper" icon="book-open" href="/whitepaper/overview">Understand private notes, zero-knowledge proofs, settlement, and the limits of confidentiality.</Card>
+  <Card title="Start building" icon="code-2" href="/sdk/quickstart">Register an application, install the signed SDK, and execute your first testnet deposit.</Card>
+  <Card title="Partner integration" icon="handshake" href="/partners/overview">Bring private balances and transaction flows to an existing wallet or application.</Card>
+  <Card title="Security and assurance" icon="shield-check" href="/security/audits">Inspect audit scope, release verification, and trust assumptions.</Card>
+</Columns>
+
+## From wallet to private balance
+
+![VANTA transaction architecture](/assets/protocol-flow.svg)
+
+The customer keeps control of their wallet credentials. Private note recovery and proof generation take place on the customer device. Contracts verify proofs and enforce settlement rules on-chain. Public-chain deposits and payouts remain observable.
+
+<Note>Integration examples are pinned to the documented signed SDK **0.4.68** on DogeOS Chikyu testnet. The source tree also contains an unsigned 0.4.69 candidate. A candidate is not an activated release. [Check the release policy](/security/releases) before installing.</Note>
+
+## Explore the protocol
+
+<Columns cols={2}>
+  <Card title="Transaction capabilities" icon="wallet" href="/overview/capabilities">Deposits, private sends, withdrawals, swaps, bridge routes and public payments.</Card>
+  <Card title="Networks and releases" icon="layers" href="/overview/networks">Supported deployment, generation binding and network onboarding.</Card>
+</Columns>

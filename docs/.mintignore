@@ -1,0 +1,5 @@
+# Keep the existing repository guide URLs and static portal intact in GitHub.
+/[A-Z]*.md
+/index.html
+/audit/README.md
+/.mintlify/

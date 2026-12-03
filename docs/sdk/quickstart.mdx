@@ -1,0 +1,52 @@
+---
+title: "Integrate the VANTA SDK"
+description: "Register, install the signed package and open a local privacy wallet."
+---
+
+<Note>Use a registered HTTPS test application and DogeOS Chikyu testnet funds. This guide uses the documented signed **0.4.68** package, not the unsigned source candidate.</Note>
+
+<Steps>
+<Step title="Register your application">
+Open the [partner portal](https://partners.stealthos.xyz), register your handle, exact HTTPS origin, enabled assets and applicable fees. Download the matching public configuration and serve it at `/stealthos-partner-config.json`.
+
+Use the customer's EIP-1193 provider and credential-free primary and fallback HTTPS RPC origins, as defined in [Configuration](/sdk/configuration).
+</Step>
+<Step title="Install the signed SDK and workers">
+```bash
+npm install --save-exact https://stealthos.xyz/ceremony/dogeos/kzg-live-001/api/release/artifacts/objects/e515ecc4ac35bb07cc5eee7dd8198493a63412dba85a1b73e267df4241e47d33.tgz
+npm install --save-dev esbuild
+npx vanta-setup-workers
+```
+
+Commit the lockfile. Serve the generated wallet module worker and proof worker together under `public/stealthos/` on your registered HTTPS origin. Enable only the required CSP worker, WASM and network permissions.
+</Step>
+<Step title="Open the wallet client">
+```js
+import {openStealthOSPartnerApp} from '@stealthos/vanta-sdk';
+
+export async function connectWallet(provider, onLocked) {
+  const response = await fetch('/stealthos-partner-config.json', {
+    cache: 'no-store',
+  });
+  if (!response.ok) throw new Error('Partner configuration unavailable');
+  return openStealthOSPartnerApp({
+    configuration: await response.json(),
+    provider,
+    workerUrl: '/stealthos/app-wallet-worker.mjs',
+    onLocked,
+  });
+}
+```
+Pass the actual selected EIP-1193 provider from your wallet connector. Use `createPrivateWallet({password, confirmRecoveryPhrase})` for a new wallet and `restoreWallet({password, phrase})` for phrase recovery. Keep the phrase and password in trusted local UI only.
+</Step>
+<Step title="Run a reviewed testnet deposit">
+Select a supported asset, recover notes and use the quote-first [deposit example](/sdk/transactions#deposit). Display exact fees and amounts, obtain explicit approval, then prepare, submit and reconcile. A finalized canonical receipt is the success condition, not the wallet popup closing.
+</Step>
+</Steps>
+
+## Next steps
+
+<Columns cols={2}>
+<Card title="Full partner guide" icon="book-open" href="/sdk/partner-integration">Configuration, lifecycle and full operation map.</Card>
+<Card title="Reference applications" icon="github" href="https://github.com/stealthos-xyz/vanta-sdk/tree/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/examples">Existing vanilla JavaScript and React examples.</Card>
+</Columns>

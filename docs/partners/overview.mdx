@@ -1,0 +1,26 @@
+---
+title: "Integrate privacy into your product"
+description: "A practical guide for wallets, exchanges, dApps and network partners."
+---
+
+StealthOS provides the SDK and supported privacy settlement infrastructure. Partners retain their own brand, customer interface and wallet connection. Integration requires a registered application and approved deployment, not custom cryptographic engineering.
+
+<Columns cols={2}>
+<Card title="Wallet integration" icon="wallet" href="/sdk/quickstart">Add a private wallet experience alongside a connected public wallet.</Card>
+<Card title="Protocol integration" icon="blocks" href="/sdk/transactions">Integrate supported reviewed swap, bridge and payment routes.</Card>
+<Card title="Network onboarding" icon="network" href="/whitepaper/ceremony">Coordinate qualification and a new network generation when required.</Card>
+<Card title="Partner economics" icon="coins" href="/sdk/fees">Use registered partner fees and exact quote terms.</Card>
+</Columns>
+
+## Responsibility boundaries
+
+| StealthOS | Integration partner |
+| --- | --- |
+| Signed SDK and matching public proof resources | Registered HTTPS application and configuration |
+| Supported pool/verifier deployment and services | Wallet/provider selection and secure browser deployment |
+| Protocol review, proof and reconciliation APIs | Accurate customer review, explicit consent, pending and finality UX |
+| Registry and release identity validation | Testnet acceptance on target devices; support and upgrade handling |
+
+Do not send private-wallet secrets to a partner backend. The partner does not require a protocol signing service or separate ceremony for an already approved generation.
+
+[Register your application](https://partners.stealthos.xyz) · [Full implementation guide](/partners/implementation)

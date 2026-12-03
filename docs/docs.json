@@ -1,0 +1,162 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "palm",
+  "name": "StealthOS",
+  "description": "Protocol whitepaper, developer SDK, integration guides and security documentation.",
+  "colors": {
+    "primary": "#6844B8",
+    "light": "#CAB0FF",
+    "dark": "#8FA8FF"
+  },
+  "logo": {
+    "light": "/assets/stealthos-light.svg",
+    "dark": "/assets/stealthos-dark.svg",
+    "href": "/"
+  },
+  "favicon": "/assets/stealthos-mark.svg",
+  "icons": {
+    "library": "lucide"
+  },
+  "fonts": {
+    "family": "Mona Sans"
+  },
+  "appearance": {
+    "default": "dark",
+    "strict": false
+  },
+  "background": {
+    "color": {
+      "light": "#FCFAFF",
+      "dark": "#06040F"
+    }
+  },
+  "styling": {
+    "eyebrows": "breadcrumbs",
+    "latex": true
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Start here",
+            "pages": [
+              "index",
+              "overview/capabilities",
+              "overview/networks"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Whitepaper",
+        "groups": [
+          {
+            "group": "Protocol",
+            "pages": [
+              "whitepaper/overview",
+              "whitepaper/architecture",
+              "whitepaper/cryptography",
+              "whitepaper/privacy",
+              "whitepaper/settlement",
+              "whitepaper/ceremony"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Developers",
+        "groups": [
+          {
+            "group": "Integration",
+            "pages": [
+              "sdk/quickstart",
+              "sdk/partner-integration",
+              "sdk/configuration",
+              "sdk/frameworks",
+              "sdk/browser"
+            ]
+          },
+          {
+            "group": "Transactions",
+            "pages": [
+              "sdk/transactions",
+              "sdk/fees",
+              "sdk/recovery",
+              "sdk/errors"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "sdk/api-reference",
+              "sdk/developer-experience",
+              "sdk/upgrades"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Partners",
+        "groups": [
+          {
+            "group": "Implementation",
+            "pages": [
+              "partners/overview",
+              "partners/implementation",
+              "partners/acceptance"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Security",
+        "groups": [
+          {
+            "group": "Assurance",
+            "pages": [
+              "security/model",
+              "security/audits",
+              "security/releases"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "StealthOS",
+        "href": "https://stealthos.xyz"
+      },
+      {
+        "label": "Partner portal",
+        "href": "https://partners.stealthos.xyz"
+      },
+      {
+        "type": "github",
+        "href": "https://github.com/stealthos-xyz/vanta-sdk"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Launch app",
+      "href": "https://app.stealthos.xyz"
+    }
+  },
+  "footer": {
+    "socials": {
+      "x": "https://x.com/StealthOS_xyz",
+      "telegram": "https://t.me/stealthos",
+      "github": "https://github.com/stealthos-xyz/vanta-sdk",
+      "website": "https://stealthos.xyz"
+    }
+  },
+  "seo": {
+    "metatags": {
+      "canonical": "https://docs.stealthos.xyz"
+    }
+  }
+}

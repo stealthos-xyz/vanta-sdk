@@ -1,0 +1,49 @@
+---
+title: "Privacy model"
+description: "What a chain observer can and cannot see."
+---
+
+StealthOS protects private note contents and the linkage of supported private transfers through zero-knowledge proof statements and encrypted delivery. A public blockchain still records transactions, calls, assets, commitments and events. The following examples describe the intended visibility boundary, not guaranteed anonymity against every observer.
+
+## Visibility by operation
+
+<Tabs>
+<Tab title="Deposit">
+Alice deposits a supported asset into a pool from her public wallet. Observers can generally see the public sender, asset, amount, pool and transaction time. The private note opening and secret ownership material are not published in plaintext.
+
+**Private:** subsequent note ownership information and private wallet credentials.
+
+**Public:** the funding transaction and public custody-state changes.
+</Tab>
+<Tab title="Private transfer">
+Alice sends value from her private balance to Bob's private receiving identity. The proof authorizes a valid state update; encrypted delivery allows the intended wallet to recover its note. The on-chain record includes transaction metadata, proof data, consumed nullifiers and new commitments. The underlying sender/recipient note openings and private transfer amount are not intended to be disclosed in plaintext.
+
+**Private:** note contents and the private-ledger relationship, subject to implementation and observer assumptions.
+
+**Public:** the pool interaction, relayer or submitting account, proof-related state and timing.
+</Tab>
+<Tab title="Public withdrawal">
+Bob redeems private value to a public wallet. The payout amount, receiving public address, asset and timing can be observed. A proof authorizes the redemption without publishing the original private note opening.
+
+**Private:** original note opening and private history, subject to correlation.
+
+**Public:** public payout details and the settlement transaction.
+</Tab>
+<Tab title="Swap / bridge">
+The selected route settles through supported public-chain infrastructure. Venue calls, public amounts, liquidity interactions, cross-chain messages and destination delivery may reveal metadata. A private output, where supported, requires its own completion and recovery evidence.
+
+**Private:** private note openings and local secrets.
+
+**Public:** route-specific settlement and delivery activity.
+</Tab>
+</Tabs>
+
+## Threats outside the proof
+
+Observers can correlate amounts, timings, fee patterns and public transaction history. Sparse activity or distinctive behavior may reduce the effective privacy set. RPC, relayer and website operators can see operational metadata associated with their service boundary. Browser extensions, compromised devices, malicious frontends and leaked credentials can defeat local confidentiality.
+
+No claim is made that enhanced withdrawals, relaying, or encryption defeat all traffic analysis. An enhanced payout still consists of public transfers. A proof verifies a cryptographic relation; it does not prove the absence of side channels.
+
+For integrators, avoid logging private memo text, witnesses, recovery phrases, passwords, keys or private journal IDs. Do not advertise absolute anonymity or concealment of public-chain movements.
+
+[Security model](/security/model) · [Transaction integration](/sdk/transactions)

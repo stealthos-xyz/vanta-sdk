@@ -1,0 +1,37 @@
+---
+title: "Cryptographic design"
+description: "A conceptual map of the BN254 proof system and authenticated state."
+---
+
+## Private state and proof statements
+
+The construction uses commitments, nullifiers, proof statements and authenticated checkpoints to separate confidential note data from public verification. A commitment binds a note to its underlying opening; spending proves authorization and membership under the accepted state without publishing the witness. Poseidon-based hashing is used in the VANTA contract and proof design. A nullifier provides a public uniqueness check to prevent reuse of consumed notes.
+
+Conceptually, a verifier decides whether a proof satisfies a public statement:
+
+```text
+Verify(verification_key, public_statement, proof) = true
+```
+
+The proof alone is insufficient for settlement: the contract must reconstruct the action statement, enforce the relevant epoch/checkpoint and deployment identities, check replay protection, enforce value and fee rules, and perform the permitted state update. This notation is illustrative, not a circuit or ABI definition.
+
+## Composed proof bundle
+
+The VANTA family source implements a three-part verification construction on BN254. The components must be linked to the same bound statement and authorized context.
+
+<Columns cols={2}>
+<Card title="Gate 0 · ccGroth16" icon="check-circle">Commit-and-prove relation for the private witness and bound public statement.</Card>
+<Card title="Gate 1 · Caulk+" icon="list-checks">Lookup/membership proof against the authenticated polynomial commitment context.</Card>
+<Card title="CP_link · Pairing link" icon="link">Links the commitments from the proof gates so they cannot be independently substituted.</Card>
+<Card title="Settlement binding" icon="lock">The contract layer binds the complete proof to its approved public action, state and verifier resources.</Card>
+</Columns>
+
+The proof driver includes 8-input and 32-input normal and exit profiles, alongside the aggregate and combined fee/partner relations. The STREAM_BOUND4 design uses bounded public artifact reads and a fixed local multi-worker proving path. This architecture is intended to reduce peak memory compared with loading an entire proving key at once. No universal device latency or memory guarantee is asserted.
+
+## Separation of roles
+
+The fee/partner proof, credential proofs, normal spend, exit and payout aggregate have distinct roles. Keys and circuit resources are not interchangeable across roles or deployment generations. KZG commitments are used in the authenticated state and partner-policy machinery. The public Solidity development repository contains candidate and historical components; candidate filenames and test results are not evidence that those exact bytes are deployed.
+
+<Note>Use the actual signed release and matched contract graph to validate a deployment. The low-level proof implementation is not a public integration API and must not be used to bypass transaction review.</Note>
+
+Sources: [proof ABI encoder](https://github.com/stealthos-xyz/vanta-sdk/blob/bce5edc8d8eff951d65b940f013f7fcb5ae0c797/packages/vanta-sdk/fresh/proof-gates.mjs), [generated resource inventory](https://github.com/stealthos-xyz/vanta-sdk/blob/bce5edc8d8eff951d65b940f013f7fcb5ae0c797/packages/vanta-sdk/fresh/generated-family-proof-resources.mjs), [public contract repository](https://github.com/stealthos-xyz/contracts), [signed publication](https://github.com/stealthos-xyz/vanta-sdk/blob/66f84066b3dc7762ae973c2f90fea8a47c3f1f73/releases/0.4.68/publication.json).
